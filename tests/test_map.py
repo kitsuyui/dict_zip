@@ -98,6 +98,16 @@ def test_map_items_rejects_missing_key_function() -> None:
         unchecked_map_items(d, value_func=str)
 
 
+def test_map_items_rejects_missing_value_function() -> None:
+    unchecked_map_items = cast(Any, map_items)
+
+    with pytest.raises(
+        TypeError,
+        match="missing required argument: 'value_func'",
+    ):
+        unchecked_map_items({"a": 1}, str.upper)
+
+
 def test_map_items_rejects_non_callable_key_func() -> None:
     unchecked_map_items = cast(Any, map_items)
 
